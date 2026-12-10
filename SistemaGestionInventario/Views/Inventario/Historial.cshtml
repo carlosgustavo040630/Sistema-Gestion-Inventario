@@ -1,0 +1,93 @@
+@model IEnumerable<SistemaGestionInventario.Models.MovimientoInventario>
+
+@{
+    ViewData["Title"] = "Historial de movimientos";
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-md-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Historial de movimientos</h1>
+        <p class="text-secondary mb-0">Entradas y salidas registradas en el inventario.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Entrada" class="btn btn-success"><i class="fa-solid fa-arrow-down me-1"></i> Entrada</a>
+        <a asp-action="Salida" class="btn btn-danger"><i class="fa-solid fa-arrow-up me-1"></i> Salida</a>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form asp-action="Historial" method="get" class="row g-2">
+            <div class="col-lg-4">
+                <input name="busqueda" value="@ViewData["Busqueda"]" class="form-control" placeholder="Buscar producto" />
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <select name="tipo" class="form-select">
+                    <option value="">Todos los tipos</option>
+                    @if (ViewData["Tipo"]?.ToString() == "1")
+                    { <option value="1" selected>Entrada</option> }
+                    else
+                    { <option value="1">Entrada</option> }
+                    @if (ViewData["Tipo"]?.ToString() == "2")
+                    { <option value="2" selected>Salida</option> }
+                    else
+                    { <option value="2">Salida</option> }
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <input name="desde" type="date" value="@ViewData["Desde"]" class="form-control" aria-label="Desde" />
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <input name="hasta" type="date" value="@ViewData["Hasta"]" class="form-control" aria-label="Hasta" />
+            </div>
+            <div class="col-sm-6 col-lg-2 d-grid d-lg-flex gap-2">
+                <button type="submit" class="btn btn-outline-primary flex-grow-1">Filtrar</button>
+                <a asp-action="Historial" class="btn btn-outline-secondary"><i class="fa-solid fa-xmark"></i></a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Fecha</th>
+                    <th>Producto</th>
+                    <th>Tipo</th>
+                    <th class="text-end">Cantidad</th>
+                    <th>Observación</th>
+                </tr>
+            </thead>
+            <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="5" class="text-center text-secondary py-5">No se encontraron movimientos.</td></tr>
+            }
+            else
+            {
+                @foreach (var movimiento in Model)
+                {
+                    <tr>
+                        <td class="text-nowrap">@movimiento.FechaMovimiento.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="fw-semibold">@movimiento.Producto?.Nombre</td>
+                        <td>
+                            @if (movimiento.Tipo == SistemaGestionInventario.Models.TipoMovimiento.Entrada)
+                            {
+                                <span class="badge text-bg-success"><i class="fa-solid fa-arrow-down me-1"></i>Entrada</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-danger"><i class="fa-solid fa-arrow-up me-1"></i>Salida</span>
+                            }
+                        </td>
+                        <td class="text-end fw-semibold">@movimiento.Cantidad</td>
+                        <td class="text-secondary">@(string.IsNullOrWhiteSpace(movimiento.Observacion) ? "—" : movimiento.Observacion)</td>
+                    </tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

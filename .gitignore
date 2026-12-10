@@ -1,0 +1,20 @@
+# Archivos de compilación
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+
+# Archivos temporales
+*.log
+[Tt]emp/
+
+# Configuración local
+appsettings.Development.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

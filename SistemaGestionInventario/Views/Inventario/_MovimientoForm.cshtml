@@ -1,0 +1,26 @@
+@model SistemaGestionInventario.Models.MovimientoInventarioViewModel
+
+<div class="mb-3">
+    <label asp-for="ProductoId" class="form-label"></label>
+    <select asp-for="ProductoId" asp-items="ViewBag.Productos" class="form-select">
+        <option value="">Seleccione un producto</option>
+    </select>
+    <span asp-validation-for="ProductoId" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Cantidad" class="form-label"></label>
+        <input asp-for="Cantidad" class="form-control" min="1" />
+        <span asp-validation-for="Cantidad" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="FechaMovimiento" class="form-label"></label>
+        <input asp-for="FechaMovimiento" class="form-control" type="datetime-local" />
+        <span asp-validation-for="FechaMovimiento" class="text-danger"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Observacion" class="form-label"></label>
+    <textarea asp-for="Observacion" class="form-control" rows="3" placeholder="Motivo, proveedor, destino u otra referencia"></textarea>
+    <span asp-validation-for="Observacion" class="text-danger"></span>
+</div>
